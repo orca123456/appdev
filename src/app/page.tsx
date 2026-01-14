@@ -5,7 +5,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Logo } from '@/components/shared/logo';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-bike-new');
+  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-bike');
 
   return (
     <div className="relative flex flex-col min-h-screen">
@@ -29,7 +29,7 @@ export default function Home() {
           </div>
           <div className="flex lg:flex-1 lg:justify-end gap-x-4">
             <Button asChild variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
-              <a href="https://app.davao.gov.ph/" target="_blank" rel="noopener noreferrer">Admin</a>
+              <Link href="/admin">Admin</Link>
             </Button>
           </div>
         </nav>
