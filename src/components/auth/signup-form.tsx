@@ -13,14 +13,50 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useAuth } from '@/firebase';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
+import { useFirestore } from '@/firebase/provider';
+import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 export function SignupForm() {
     const router = useRouter();
+    const auth = useAuth();
+    const firestore = useFirestore();
+    const { toast } = useToast();
 
-    const handleSignUp = () => {
-        // In a real app, you'd perform registration here.
-        // For this prototype, we'll just redirect to the dashboard.
-        router.push('/dashboard');
+    const [fullName, setFullName] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [loading, setLoading] = useState(false);
+
+
+    const handleSignUp = async () => {
+        setLoading(true);
+        try {
+            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            const user = userCredential.user;
+
+            await setDoc(doc(firestore, "users", user.uid), {
+                fullName: fullName,
+                email: email,
+                role: "client",
+                walletBalance: 0,
+                activeRental: null
+            });
+            
+            router.push('/dashboard');
+        } catch (error: any) {
+            console.error("Error signing up:", error);
+            toast({
+                variant: 'destructive',
+                title: 'Sign-up failed',
+                description: error.message || 'An unexpected error occurred.',
+            });
+        } finally {
+            setLoading(false);
+        }
     }
 
   return (
@@ -34,20 +70,20 @@ export function SignupForm() {
       <CardContent className="grid gap-4">
         <div className="grid gap-2">
           <Label htmlFor="fullName">Full Name</Label>
-          <Input id="fullName" type="text" placeholder="Juan Dela Cruz" />
+          <Input id="fullName" type="text" placeholder="Juan Dela Cruz" value={fullName} onChange={(e) => setFullName(e.target.value)} />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" placeholder="m@example.com" />
+          <Input id="email" type="email" placeholder="m@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="password">Password</Label>
-          <Input id="password" type="password" />
+          <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
       </CardContent>
       <CardFooter className="flex flex-col gap-4">
-        <Button className="w-full" onClick={handleSignUp}>
-            Sign Up
+        <Button className="w-full" onClick={handleSignUp} disabled={loading}>
+            {loading ? 'Signing Up...' : 'Sign Up'}
         </Button>
         <div className="text-center text-sm text-muted-foreground">
             Already have an account?{' '}
