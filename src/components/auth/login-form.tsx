@@ -17,14 +17,10 @@ import { Label } from '@/components/ui/label';
 export function LoginForm() {
   const router = useRouter();
 
-  const handleLogin = (role: 'client' | 'admin') => {
+  const handleLogin = () => {
     // In a real app, you'd perform authentication here.
     // For this prototype, we'll just redirect.
-    if (role === 'admin') {
-      router.push('/admin');
-    } else {
-      router.push('/dashboard');
-    }
+    router.push('/dashboard');
   };
 
   return (
@@ -46,11 +42,8 @@ export function LoginForm() {
         </div>
       </CardContent>
       <CardFooter className="flex flex-col gap-4">
-        <Button className="w-full" onClick={() => handleLogin('client')}>
-          Login as Client
-        </Button>
-        <Button variant="secondary" className="w-full" onClick={() => handleLogin('admin')}>
-          Login as Admin
+        <Button className="w-full" onClick={handleLogin}>
+          Login
         </Button>
         <div className="text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{' '}

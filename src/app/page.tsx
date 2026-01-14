@@ -28,7 +28,7 @@ export default function Home() {
           </div>
           <div className="flex lg:flex-1 lg:justify-end gap-x-4">
             <Button asChild variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
-              <Link href="/admin">Admin</Link>
+              <Link href="/admin/login">Admin</Link>
             </Button>
             <Button asChild variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
                 <Link href="/login">Login</Link>
