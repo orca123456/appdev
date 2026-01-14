@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
 
 const bikeMarkers = [
-  { id: 'ERD-001', battery: 88, pos: { top: '55%', left: '48%' } }, // Davao City
-  { id: 'ERD-003', battery: 95, pos: { top: '30%', left: '60%' } }, // Tagum
-  { id: 'ERD-006', battery: 76, pos: { top: '75%', left: '30%' } }, // Digos
+  { id: 'ERD-001', battery: 88, pos: { top: '55%', left: '48%' } },
+  { id: 'ERD-003', battery: 95, pos: { top: '30%', left: '60%' } },
+  { id: 'ERD-006', battery: 76, pos: { top: '75%', left: '30%' } },
 ];
 
 const stationMarkers = [
@@ -28,7 +28,7 @@ export function MapPlaceholder({ onMarkerClick, showMarkers = true }: MapPlaceho
     <div className="w-full h-full relative overflow-hidden bg-muted">
       {mapImage ? (
         <Image
-          src={mapImage.imageUrl}
+          src="https://images.unsplash.com/photo-1599381207936-f2d01157a5b3?w=1080"
           alt={mapImage.description}
           data-ai-hint={mapImage.imageHint}
           fill
