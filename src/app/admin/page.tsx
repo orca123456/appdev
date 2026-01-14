@@ -1,7 +1,7 @@
 import { StatsCards } from "@/components/admin/stats-cards";
 import { RecentRentals } from "@/components/admin/recent-rentals";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { MapPlaceholder } from "@/components/shared/map-placeholder";
+import { GoogleMapWrapper } from "@/components/shared/google-map";
 
 export default function AdminDashboardPage() {
   return (
@@ -22,7 +22,7 @@ export default function AdminDashboardPage() {
                 <CardDescription>A real-time overview of all bikes in the fleet.</CardDescription>
             </CardHeader>
             <CardContent className="h-[400px] w-full p-0">
-                <MapPlaceholder />
+                <GoogleMapWrapper />
             </CardContent>
         </Card>
         <div className="lg:col-span-2">

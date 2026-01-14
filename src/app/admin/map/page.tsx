@@ -1,5 +1,5 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPlaceholder } from "@/components/shared/map-placeholder";
+import { Card, CardContent } from "@/components/ui/card";
+import { GoogleMapWrapper } from "@/components/shared/google-map";
 
 export default function AdminMapPage() {
   return (
@@ -12,7 +12,7 @@ export default function AdminMapPage() {
       </div>
       <Card>
         <CardContent className="h-[70vh] w-full p-0 mt-6">
-          <MapPlaceholder />
+          <GoogleMapWrapper />
         </CardContent>
       </Card>
     </div>

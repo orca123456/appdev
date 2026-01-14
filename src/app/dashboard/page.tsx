@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { MapPlaceholder } from '@/components/shared/map-placeholder';
+import { GoogleMapWrapper } from '@/components/shared/google-map';
 import { ActiveRentalCard } from '@/components/client/active-rental-card';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -38,7 +38,7 @@ export default function ClientDashboard() {
 
   return (
     <div className="relative flex-1">
-      <MapPlaceholder onMarkerClick={handleSelectBike} showMarkers={!isRenting} />
+      <GoogleMapWrapper onMarkerClick={handleSelectBike} showMarkers={!isRenting} />
 
       {isRenting ? (
         <ActiveRentalCard onEndRental={handleEndRental} />
