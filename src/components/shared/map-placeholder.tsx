@@ -28,7 +28,7 @@ export function MapPlaceholder({ onMarkerClick, showMarkers = true }: MapPlaceho
     <div className="w-full h-full relative overflow-hidden bg-muted">
       {mapImage ? (
         <Image
-          src="https://images.unsplash.com/photo-1599381207936-f2d01157a5b3?w=1080"
+          src={mapImage.imageUrl}
           alt={mapImage.description}
           data-ai-hint={mapImage.imageHint}
           fill
