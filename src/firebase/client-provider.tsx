@@ -1,8 +1,6 @@
 'use client';
 import { initializeFirebase } from '@/firebase';
 import { FirebaseProvider } from '@/firebase/provider';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
 
 const { firebaseApp, firestore, auth } = initializeFirebase();
 
@@ -27,9 +25,11 @@ export function FirebaseClientProvider({
 }) {
   return (
     <FirebaseProvider
-      firebaseApp={firebaseApp}
-      auth={auth}
-      firestore={firestore}
+      value={{
+        firebaseApp,
+        auth,
+        firestore,
+      }}
     >
       {children}
     </FirebaseProvider>
