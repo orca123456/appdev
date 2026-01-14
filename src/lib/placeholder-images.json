@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-bike",
-      "description": "An electric bike parked in a modern urban setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1629083488286-697e29aae42c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxlbGVjdHJpYyUyMGJpa2UlMjBjaXR5fGVufDB8fHx8MTc2ODM3OTIzNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "electric bike city"
+      "description": "A bicycle against a beautiful sky with buildings, viewed from a low angle.",
+      "imageUrl": "https://storage.googleapis.com/aai-sit-studio-public-proctor-prompts/1720822605891_bike.png",
+      "imageHint": "bicycle sky building"
     },
     {
       "id": "hero-bike-new",
@@ -14,9 +14,9 @@
     },
     {
       "id": "map-davao",
-      "description": "A stylized map of the Davao region.",
-      "imageUrl": "https://images.unsplash.com/photo-1599343753353-29a3a9b4f45a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXZhbyUyMHJlZ2lvbiUyMG1hcHxlbnwwfHx8fDE3NjkxOTQ2ODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "Davao region map"
+      "description": "A detailed map of Davao City.",
+      "imageUrl": "https://images.unsplash.com/photo-1588494936359-196253942340?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxEYXZhbyUyMENpdHklMjBtYXB8ZW58MHx8fHwxNzE5OTI1NDI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Davao City map"
     },
     {
       "id": "avatar-1",
