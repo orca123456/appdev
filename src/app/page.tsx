@@ -19,7 +19,6 @@ export default function Home() {
           priority
         />
       )}
-
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent z-10" />
 
       <header className="relative inset-x-0 top-0 z-20">
@@ -30,6 +29,9 @@ export default function Home() {
           <div className="flex lg:flex-1 lg:justify-end gap-x-4">
             <Button asChild variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
               <Link href="/admin">Admin</Link>
+            </Button>
+            <Button asChild variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+                <Link href="/login">Login</Link>
             </Button>
           </div>
         </nav>
