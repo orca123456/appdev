@@ -5,15 +5,15 @@ import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
 
 const bikeMarkers = [
-  { id: 'ERD-001', battery: 88, pos: { top: '35%', left: '55%' } },
-  { id: 'ERD-003', battery: 95, pos: { top: '60%', left: '70%' } },
-  { id: 'ERD-006', battery: 76, pos: { top: '75%', left: '30%' } },
+  { id: 'ERD-001', battery: 88, pos: { top: '55%', left: '48%' } }, // Davao City
+  { id: 'ERD-003', battery: 95, pos: { top: '30%', left: '60%' } }, // Tagum
+  { id: 'ERD-006', battery: 76, pos: { top: '75%', left: '30%' } }, // Digos
 ];
 
 const stationMarkers = [
-    { name: 'SM City', pos: { top: '38%', left: '58%' } },
-    { name: 'Abreeza', pos: { top: '63%', left: '73%' } },
-    { name: 'Gaisano', pos: { top: '78%', left: '33%' } },
+    { name: 'Davao City', pos: { top: '58%', left: '51%' } },
+    { name: 'Tagum', pos: { top: '33%', left: '63%' } },
+    { name: 'Digos', pos: { top: '78%', left: '33%' } },
 ]
 
 type MapPlaceholderProps = {

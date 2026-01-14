@@ -8,9 +8,9 @@
     },
     {
       "id": "map-davao",
-      "description": "A stylized map of Davao city showing streets and locations.",
-      "imageUrl": "https://images.unsplash.com/photo-1717700299581-c2fc3fad4ee8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2ODMwNzMwNHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "city map"
+      "description": "A stylized map of the Davao region.",
+      "imageUrl": "https://images.unsplash.com/photo-1599343753353-29a3a9b4f45a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXZhbyUyMHJlZ2lvbiUyMG1hcHxlbnwwfHx8fDE3NjkxOTQ2ODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Davao region map"
     },
     {
       "id": "avatar-1",
