@@ -33,8 +33,9 @@ export function AdminSidebarNav() {
       <SidebarMenu>
         {menuItems.map((item) => (
           <SidebarMenuItem key={item.href}>
-            <Link href={item.href} legacyBehavior passHref>
+            <Link href={item.href} passHref>
               <SidebarMenuButton
+                as="a"
                 isActive={pathname === item.href}
                 tooltip={item.label}
               >
@@ -48,8 +49,9 @@ export function AdminSidebarNav() {
       <div className='flex-grow' />
       <SidebarMenu>
         <SidebarMenuItem>
-          <Link href="#" legacyBehavior passHref>
+          <Link href="#" passHref>
               <SidebarMenuButton
+                as="a"
                 isActive={false}
                 tooltip="Settings"
               >
