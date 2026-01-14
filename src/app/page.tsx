@@ -5,7 +5,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Logo } from '@/components/shared/logo';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-bike-new');
+  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-bike');
 
   return (
     <div className="relative flex flex-col min-h-screen">
@@ -44,12 +44,7 @@ export default function Home() {
               The fun, convenient, and eco-friendly way to get around town.
             </p>
             <div className="mt-10 flex items-center gap-x-4">
-                <div className="bg-white text-black p-2 rounded-md">
-                    <svg width="24" height="24" viewBox="0 0 46 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M22.2598 44L14.7798 26.6H0.839844L12.5398 17.6L7.49984 0L22.2598 12.32L37.0198 0L31.9798 17.6L44.1598 26.6H29.7398L22.2598 44Z" fill="black"/>
-                    </svg>
-                </div>
-              <Button asChild size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg flex-grow sm:flex-grow-0">
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-lg flex-grow sm:flex-grow-0">
                 <Link href="/dashboard">Find a Ride &rarr;</Link>
               </Button>
             </div>
