@@ -5,7 +5,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Logo } from '@/components/shared/logo';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-bike');
+  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-bike-new');
 
   return (
     <div className="relative flex flex-col min-h-screen">

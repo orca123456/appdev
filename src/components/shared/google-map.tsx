@@ -26,7 +26,7 @@ export function GoogleMapWrapper({ onMarkerClick, showMarkers = true }: GoogleMa
         src={mapImage.imageUrl}
         alt={mapImage.description}
         data-ai-hint={mapImage.imageHint}
-        layout="fill"
+        fill
         objectFit="cover"
         priority
       />
