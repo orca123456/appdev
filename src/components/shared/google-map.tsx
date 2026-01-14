@@ -1,11 +1,9 @@
 'use client';
 
 import React from 'react';
-import { GoogleMap, useJsApiLoader, MarkerF, InfoWindowF } from '@react-google-maps/api';
-import { Bike, MapPin } from 'lucide-react';
+import { GoogleMap, useJsApiLoader, MarkerF } from '@react-google-maps/api';
 import { bikes } from '@/lib/data';
 import { Skeleton } from '../ui/skeleton';
-import { Button } from '../ui/button';
 
 const containerStyle = {
   width: '100%',
@@ -57,15 +55,21 @@ type GoogleMapWrapperProps = {
 };
 
 export function GoogleMapWrapper({ onMarkerClick, showMarkers = true }: GoogleMapWrapperProps) {
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
   const { isLoaded, loadError } = useJsApiLoader({
     id: 'google-map-script',
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "",
+    googleMapsApiKey: apiKey,
   });
 
-  const [selectedMarker, setSelectedMarker] = React.useState<typeof bikeMarkers[0] | null>(null);
-
-  if (loadError) {
-    return <div className="w-full h-full flex items-center justify-center bg-destructive text-destructive-foreground">Error loading maps. Please check your API key.</div>;
+  if (loadError || !apiKey) {
+    return (
+        <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground p-4 text-center">
+            <div>
+                <p className="font-semibold">Could not load map.</p>
+                <p className="text-sm">Please ensure you have a valid Google Maps API key in your <code>.env</code> file.</p>
+            </div>
+        </div>
+    );
   }
 
   if (!isLoaded) {
