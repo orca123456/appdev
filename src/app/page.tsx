@@ -15,14 +15,14 @@ export default function Home() {
           alt={heroImage.description}
           data-ai-hint={heroImage.imageHint}
           fill
-          className="object-cover -z-10"
+          className="object-cover z-0"
           priority
         />
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent -z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent z-10" />
 
-      <header className="absolute inset-x-0 top-0 z-50">
+      <header className="relative inset-x-0 top-0 z-20">
         <nav className="flex items-center justify-between p-6 lg:px-8" aria-label="Global">
           <div className="flex lg:flex-1">
             <Logo className="text-white" />
@@ -35,7 +35,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <main className="flex-grow flex flex-col justify-end">
+      <main className="relative flex-grow flex flex-col justify-end z-20">
         <div className="text-white px-6 pb-20 sm:pb-32 max-w-2xl">
             <h1 className="text-4xl font-bold tracking-tight font-headline sm:text-6xl">
               Explore Davao City on Two Wheels
