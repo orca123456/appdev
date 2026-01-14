@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-bike",
-      "description": "A bicycle against a beautiful sky with buildings, viewed from a low angle.",
-      "imageUrl": "https://storage.googleapis.com/aai-sit-studio-public-proctor-prompts/1720822605891_bike.png",
-      "imageHint": "bicycle sky building"
+      "description": "A scenic view of Davao City with a focus on the coast and mountains.",
+      "imageUrl": "https://images.unsplash.com/photo-1575772304859-605e53592c4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzY2VuaWMlMjBkYXZhbyUyMGNpdHl8ZW58MHx8fHwxNzIyNDk3NDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Davao city scenic"
     },
     {
       "id": "hero-bike-new",
@@ -14,9 +14,9 @@
     },
     {
       "id": "map-davao",
-      "description": "A detailed map of Davao City.",
-      "imageUrl": "https://images.unsplash.com/photo-1588494936359-196253942340?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxEYXZhbyUyMENpdHklMjBtYXB8ZW58MHx8fHwxNzE5OTI1NDI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "Davao City map"
+      "description": "A detailed, stylized map of the Davao region.",
+      "imageUrl": "https://images.unsplash.com/photo-1617992933931-ea8573bce897?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHlsaXplZCUyMGRhdmFvJTIwbWFwfGVufDB8fHx8MTcyMjU1NTc1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stylized Davao map"
     },
     {
       "id": "avatar-1",
