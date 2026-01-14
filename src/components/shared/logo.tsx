@@ -8,7 +8,7 @@ export function Logo({ className }: { className?: string }) {
       <div className="bg-primary p-2 rounded-md">
         <Bike className="h-5 w-5 text-primary-foreground" />
       </div>
-      <span className="text-xl font-bold font-headline hidden sm:inline-block">
+      <span className="text-xl font-bold font-headline">
         E-Ride Davao
       </span>
     </Link>
