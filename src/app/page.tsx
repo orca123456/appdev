@@ -2,18 +2,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/shared/logo';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-bike');
+
   return (
     <div className="relative flex flex-col min-h-screen">
+      {heroImage && (
         <Image
-          src="/davao-city-scenic.jpg"
-          alt="A scenic view of Davao City with a focus on the coast and mountains."
-          data-ai-hint="Davao city scenic"
+          src={heroImage.imageUrl}
+          alt={heroImage.description}
+          data-ai-hint={heroImage.imageHint}
           fill
           className="object-cover -z-10"
           priority
         />
+      )}
 
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent -z-10" />
 
