@@ -1,16 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Bike, Zap, AlertTriangle, PlayCircle } from "lucide-react"
+import { PlayCircle, Zap, AlertTriangle } from "lucide-react"
 
 export function StatsCards() {
     const stats = [
-        { title: "Total Bikes", value: "6", icon: Bike, change: "+2 this month" },
-        { title: "Active Rentals", value: "1", icon: PlayCircle, change: " " },
-        { title: "Available Bikes", value: "3", icon: Zap, change: "60% utilization" },
-        { title: "Issues Reported", value: "1", icon: AlertTriangle, change: "1 new issue" },
+        { title: "Active Rentals", value: "1", icon: PlayCircle },
+        { title: "Available Bikes", value: "3", icon: Zap, "subtext": "60% utilization" },
+        { title: "Issues Reported", value: "1", icon: AlertTriangle, "subtext": "1 new issue" },
     ]
 
     return (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {stats.map((stat) => (
                 <Card key={stat.title}>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -21,9 +20,9 @@ export function StatsCards() {
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{stat.value}</div>
-                        <p className="text-xs text-muted-foreground">
-                            {stat.change}
-                        </p>
+                        {stat.subtext && <p className="text-xs text-muted-foreground">
+                            {stat.subtext}
+                        </p>}
                     </CardContent>
                 </Card>
             ))}

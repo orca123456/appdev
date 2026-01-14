@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { rentals, users } from "@/lib/data"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { Badge } from "@/components/ui/badge"
+import { cn } from "@/lib/utils"
 
 const getAvatar = (userId: string) => {
     switch(userId) {
@@ -23,7 +24,7 @@ const getInitials = (name: string) => {
 
 
 export function RecentRentals() {
-    const recentRentals = rentals.slice(0, 5);
+    const recentRentals = rentals.slice(0, 4);
 
   return (
     <Card>
@@ -53,7 +54,14 @@ export function RecentRentals() {
                         </p>
                     </div>
                     <div className="ml-auto font-medium">
-                        <Badge variant={rental.paymentStatus === 'paid' ? 'default' : 'destructive'} className="capitalize bg-primary/20 text-primary border-primary/20 dark:bg-primary/20 dark:text-primary">
+                        <Badge 
+                            className={cn("capitalize", 
+                                rental.paymentStatus === 'paid' 
+                                ? 'bg-orange-100 text-orange-800 border-orange-200' 
+                                : 'bg-red-100 text-red-800 border-red-200'
+                            )}
+                            variant="outline"
+                        >
                             {rental.paymentStatus}
                         </Badge>
                     </div>
