@@ -1,0 +1,118 @@
+{
+    "entities": {
+        "User": {
+            "title": "User",
+            "description": "A user of the application.",
+            "type": "object",
+            "properties": {
+                "fullName": {
+                    "type": "string",
+                    "description": "The full name of the user."
+                },
+                "email": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "The email address of the user."
+                },
+                "role": {
+                    "type": "string",
+                    "enum": ["client", "admin"],
+                    "description": "The role of the user."
+                },
+                "walletBalance": {
+                    "type": "number",
+                    "description": "The user's wallet balance."
+                },
+                "activeRental": {
+                    "type": "string",
+                    "description": "The ID of the active rental, if any."
+                }
+            },
+            "required": ["fullName", "email", "role"]
+        },
+        "Bike": {
+            "title": "Bike",
+            "description": "An e-bike in the fleet.",
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": ["available", "rented", "locked", "maintenance"],
+                    "description": "The current status of the bike."
+                },
+                "batteryLevel": {
+                    "type": "number",
+                    "description": "The battery level of the bike."
+                },
+                "location": {
+                    "type": "object",
+                    "properties": {
+                        "lat": { "type": "number" },
+                        "lng": { "type": "number" }
+                    },
+                    "description": "The GPS location of the bike."
+                },
+                "stationName": {
+                    "type": "string",
+                    "description": "The name of the station where the bike is located."
+                },
+                "currentUser": {
+                    "type": "string",
+                    "description": "The ID of the user currently renting the bike."
+                }
+            },
+            "required": ["status", "batteryLevel", "location", "stationName"]
+        },
+        "Rental": {
+            "title": "Rental",
+            "description": "A rental transaction.",
+            "type": "object",
+            "properties": {
+                "userId": {
+                    "type": "string",
+                    "description": "The ID of the user who made the rental."
+                },
+                "bikeId": {
+                    "type": "string",
+                    "description": "The ID of the rented bike."
+                },
+                "startTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "The start time of the rental."
+                },
+                "rentalDurationHours": {
+                    "type": "number",
+                    "description": "The duration of the rental in hours."
+                },
+                "totalCost": {
+                    "type": "number",
+                    "description": "The total cost of the rental."
+                },
+                "paymentStatus": {
+                    "type": "string",
+                    "enum": ["paid", "unpaid"],
+                    "description": "The payment status of the rental."
+                }
+            },
+            "required": ["userId", "bikeId", "startTime", "totalCost", "paymentStatus"]
+        }
+    },
+    "auth": {
+        "providers": []
+    },
+    "firestore": {
+        "/users/{userId}": {
+            "schema": { "$ref": "#/entities/User" },
+            "description": "Stores user profile information."
+        },
+        "/bikes/{bikeId}": {
+            "schema": { "$ref": "#/entities/Bike" },
+            "description": "Stores information about each bike in the fleet."
+        },
+        "/rentals/{rentalId}": {
+            "schema": { "$ref": "#/entities/Rental" },
+            "description": "Stores rental transaction records."
+        }
+    }
+}
