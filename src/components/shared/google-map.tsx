@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type GoogleMapWrapperProps = {
   onMarkerClick?: (bike: { id: string; battery: number }) => void;
@@ -10,22 +9,13 @@ type GoogleMapWrapperProps = {
 };
 
 export function GoogleMapWrapper({ onMarkerClick, showMarkers = true }: GoogleMapWrapperProps) {
-  const mapImage = PlaceHolderImages.find((img) => img.id === 'map-davao');
-
-  if (!mapImage) {
-    return (
-      <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
-        Map image not found.
-      </div>
-    );
-  }
-
+  
   return (
     <div className="relative w-full h-full">
       <Image
-        src={mapImage.imageUrl}
-        alt={mapImage.description}
-        data-ai-hint={mapImage.imageHint}
+        src="/davao-map.jpg"
+        alt="A detailed, stylized map of the Davao region."
+        data-ai-hint="stylized Davao map"
         fill
         objectFit="cover"
         priority
