@@ -22,7 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { MoreHorizontal, Wrench, LocateFixed, ToggleLeft, ToggleRight, Sparkles } from "lucide-react"
+import { MoreHorizontal, Wrench, LocateFixed, ToggleRight } from "lucide-react"
 import type { Bike } from "@/lib/data"
 import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
@@ -30,13 +30,10 @@ import { cn } from "@/lib/utils"
 import { useCollection, useFirestore } from "@/firebase"
 import { doc, updateDoc } from "firebase/firestore"
 import { Skeleton } from "../ui/skeleton"
-import { seedBikeData } from "@/lib/seed"
-import { useToast } from "@/hooks/use-toast"
 
 export function BikesTable() {
   const { data: bikes, loading } = useCollection<Bike>('bikes');
   const firestore = useFirestore();
-  const { toast } = useToast();
 
   const getStatusColor = (status: Bike['status']): string => {
     switch (status) {
@@ -66,37 +63,14 @@ export function BikesTable() {
     const newStatus = bike.status === 'maintenance' ? 'available' : 'maintenance';
     await updateDoc(bikeRef, { status: newStatus });
   }
-  
-  const handleSeedData = async () => {
-    try {
-      await seedBikeData(firestore);
-      toast({
-        title: "Success!",
-        description: "Sample bike data has been added to your database.",
-      });
-    } catch (error) {
-      console.error("Error seeding data: ", error);
-      toast({
-        variant: "destructive",
-        title: "Seeding Failed",
-        description: "Could not add sample data. Check the console for errors.",
-      });
-    }
-  };
 
   return (
     <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader>
             <div>
               <CardTitle className="font-headline">Bike Fleet</CardTitle>
               <CardDescription>A list of all bikes in the system.</CardDescription>
             </div>
-            { !loading && bikes?.length === 0 && (
-                <Button onClick={handleSeedData} variant="outline">
-                    <Sparkles className="mr-2 h-4 w-4" />
-                    Seed Sample Bikes
-                </Button>
-            )}
         </CardHeader>
         <CardContent>
             <Table>
@@ -178,7 +152,7 @@ export function BikesTable() {
             {!loading && bikes?.length === 0 && (
               <div className="p-8 text-center text-sm text-muted-foreground">
                 <p>No bikes found in the fleet.</p>
-                <p>Click the "Seed Sample Bikes" button to get started.</p>
+                <p>Once you configure your Firebase credentials, sample data will be loaded automatically.</p>
               </div>
             )}
         </CardContent>

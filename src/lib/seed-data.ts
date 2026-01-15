@@ -1,4 +1,4 @@
-import { Firestore, collection, doc, writeBatch } from 'firebase/firestore';
+import { Firestore, collection, doc, writeBatch, getDocs } from 'firebase/firestore';
 import type { Bike } from './data';
 
 const sampleBikes: Omit<Bike, 'id'>[] = [
@@ -52,15 +52,25 @@ const sampleBikes: Omit<Bike, 'id'>[] = [
   },
 ];
 
-export async function seedBikeData(firestore: Firestore) {
+export async function seedInitialData(firestore: Firestore) {
   if (!firestore) {
     throw new Error("Firestore instance is not available.");
   }
-  const batch = writeBatch(firestore);
+
   const bikesCollection = collection(firestore, 'bikes');
+  
+  // Check if the collection is empty before seeding
+  const snapshot = await getDocs(bikesCollection);
+  if (!snapshot.empty) {
+    console.log('Bike data already exists. Skipping seed.');
+    return;
+  }
+  
+  console.log('Seeding initial bike data...');
+  const batch = writeBatch(firestore);
 
   sampleBikes.forEach((bikeData) => {
-    // The 'id' property is part of the bikeData object but not in the type, so we access it directly.
+    // The 'id' property is part of the bikeData object.
     const bikeId = (bikeData as any).id;
     if (bikeId) {
       const docRef = doc(bikesCollection, bikeId);
@@ -69,4 +79,5 @@ export async function seedBikeData(firestore: Firestore) {
   });
 
   await batch.commit();
+  console.log('Initial bike data seeded successfully.');
 }
