@@ -1,4 +1,4 @@
-import { Firestore, collection, writeBatch } from 'firebase/firestore';
+import { Firestore, collection, doc, writeBatch } from 'firebase/firestore';
 import type { Bike } from './data';
 
 const sampleBikes: Omit<Bike, 'id'>[] = [
@@ -53,37 +53,20 @@ const sampleBikes: Omit<Bike, 'id'>[] = [
 ];
 
 export async function seedBikeData(firestore: Firestore) {
+  if (!firestore) {
+    throw new Error("Firestore instance is not available.");
+  }
   const batch = writeBatch(firestore);
   const bikesCollection = collection(firestore, 'bikes');
 
-  sampleBikes.forEach((bike) => {
-    const docRef = doc(bikesCollection, bike.id);
-    batch.set(docRef, bike);
+  sampleBikes.forEach((bikeData) => {
+    // The 'id' property is part of the bikeData object but not in the type, so we access it directly.
+    const bikeId = (bikeData as any).id;
+    if (bikeId) {
+      const docRef = doc(bikesCollection, bikeId);
+      batch.set(docRef, bikeData);
+    }
   });
 
   await batch.commit();
-}
-
-// We need a version of doc that is compatible with the modular SDK
-// that can be used in the seedBikeData function. This is a workaround
-// for the fact that the `doc` function from `firebase/firestore` is not
-// directly usable in a server-side context without a full Firebase app instance.
-// This is a simplified version for our seeding purposes.
-const doc = (collectionRef: any, id: string) => {
-    return {
-        ...collectionRef,
-        path: `${collectionRef.path}/${id}`,
-        id,
-        withConverter: () => {},
-        // This is a hacky way to get a DocumentReference-like object
-        // that can be used in the batch.set() call.
-        // It's not a full DocumentReference, but it's enough for our needs.
-        // It relies on the internal structure of the Firestore SDK, which
-        // is not ideal, but it's the simplest way to get this working.
-        _key: {
-            path: {
-                segments: [...collectionRef._key.path.segments, id]
-            }
-        },
-    };
 }
