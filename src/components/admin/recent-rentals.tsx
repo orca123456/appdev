@@ -1,13 +1,12 @@
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { rentals, users } from "@/lib/data"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
-import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
+'use client';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import { useCollection } from "@/firebase";
+import type { Rental, User } from "@/lib/data";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Skeleton } from "../ui/skeleton";
 
 const getAvatar = (userId: string) => {
     switch(userId) {
@@ -19,12 +18,15 @@ const getAvatar = (userId: string) => {
 }
 
 const getInitials = (name: string) => {
+    if (!name) return '??';
     return name.split(' ').map(n => n[0]).join('');
 }
 
 
 export function RecentRentals() {
-    const recentRentals = rentals.slice(0, 4);
+    const { data: rentals, loading: rentalsLoading } = useCollection<Rental>('rentals');
+    const { data: users, loading: usersLoading } = useCollection<User>('users');
+    const recentRentals = rentals ? [...rentals].sort((a, b) => b.startTime.toMillis() - a.startTime.toMillis()).slice(0, 4) : [];
 
   return (
     <Card>
@@ -35,14 +37,24 @@ export function RecentRentals() {
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-6">
-        {recentRentals.map(rental => {
-            const user = users.find(u => u.userId === rental.userId);
+        {(rentalsLoading || usersLoading) && Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="flex items-center gap-4">
+              <Skeleton className="h-9 w-9 rounded-full" />
+              <div className="grid gap-1 flex-1">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-3 w-32" />
+              </div>
+              <Skeleton className="h-6 w-16 rounded-full" />
+          </div>
+        ))}
+        {!rentalsLoading && !usersLoading && recentRentals.map(rental => {
+            const user = users?.find(u => u.id === rental.userId);
             if (!user) return null;
 
             const avatar = getAvatar(user.userId);
 
             return (
-                <div key={rental.rentalId} className="flex items-center gap-4">
+                <div key={rental.id} className="flex items-center gap-4">
                     <Avatar className="hidden h-9 w-9 sm:flex">
                         {avatar && <AvatarImage src={avatar.imageUrl} alt={user.fullName} data-ai-hint={avatar.imageHint} />}
                         <AvatarFallback>{getInitials(user.fullName)}</AvatarFallback>
@@ -68,6 +80,9 @@ export function RecentRentals() {
                 </div>
             )
         })}
+         {!rentalsLoading && recentRentals.length === 0 && (
+          <p className="text-sm text-muted-foreground text-center">No rental activity yet.</p>
+        )}
       </CardContent>
     </Card>
   )

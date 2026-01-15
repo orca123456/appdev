@@ -1,3 +1,4 @@
+'use client';
 import {
   Table,
   TableBody,
@@ -22,11 +23,14 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { MoreHorizontal, Bell, Eye } from "lucide-react"
-import { users } from "@/lib/data"
 import { Badge } from "@/components/ui/badge"
+import { useCollection } from "@/firebase"
+import type { User } from "@/lib/data"
+import { Skeleton } from "../ui/skeleton"
 
 export function RentersTable() {
-  const clientUsers = users.filter(user => user.role === 'client');
+  const { data: users, loading } = useCollection<User>('users');
+  const clientUsers = users?.filter(user => user.role === 'client');
 
   return (
     <Card>
@@ -48,8 +52,17 @@ export function RentersTable() {
                 </TableRow>
                 </TableHeader>
                 <TableBody>
-                {clientUsers.map(user => (
-                    <TableRow key={user.userId}>
+                {loading && Array.from({length: 3}).map((_, i) => (
+                  <TableRow key={i}>
+                    <TableCell><Skeleton className="h-4 w-32" /></TableCell>
+                    <TableCell><Skeleton className="h-4 w-48" /></TableCell>
+                    <TableCell className="text-right"><Skeleton className="h-4 w-16 ml-auto" /></TableCell>
+                    <TableCell className="text-center"><Skeleton className="h-6 w-20 rounded-full mx-auto" /></TableCell>
+                    <TableCell><Skeleton className="h-8 w-8 rounded-md" /></TableCell>
+                  </TableRow>
+                ))}
+                {!loading && clientUsers?.map(user => (
+                    <TableRow key={user.id}>
                         <TableCell className="font-medium">{user.fullName}</TableCell>
                         <TableCell>{user.email}</TableCell>
                         <TableCell className="text-right">₱{user.walletBalance.toFixed(2)}</TableCell>
@@ -85,6 +98,9 @@ export function RentersTable() {
                 ))}
                 </TableBody>
             </Table>
+            {!loading && clientUsers?.length === 0 && (
+                <p className="p-4 text-center text-sm text-muted-foreground">No renters have signed up yet.</p>
+            )}
         </CardContent>
     </Card>
   )

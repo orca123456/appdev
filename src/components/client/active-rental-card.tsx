@@ -4,22 +4,51 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
 import { Timer, Wallet, MapPin } from 'lucide-react';
+import { useCollection, useFirestore } from '@/firebase';
+import type { Bike, Rental } from '@/lib/data';
+import { collection, query, where, getDocs, Timestamp } from 'firebase/firestore';
 
 // Pricing constants
 const FIRST_HOUR_COST = 120;
 const SUCCEEDING_HOUR_COST = 50;
 
-export function ActiveRentalCard({ onEndRental }: { onEndRental: () => void }) {
+export function ActiveRentalCard({ onEndRental, bike }: { onEndRental: () => void, bike: Bike }) {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [startTime, setStartTime] = useState<Date | null>(null);
+  const firestore = useFirestore();
 
   useEffect(() => {
+    const fetchRentalData = async () => {
+      if (!firestore || !bike) return;
+
+      const rentalsRef = collection(firestore, 'rentals');
+      const q = query(rentalsRef, where("bikeId", "==", bike.id), where("paymentStatus", "==", "unpaid"));
+      const querySnapshot = await getDocs(q);
+
+      if (!querySnapshot.empty) {
+        const rentalDoc = querySnapshot.docs[0];
+        const rentalData = rentalDoc.data() as Rental;
+        const start = (rentalData.startTime as Timestamp)?.toDate();
+        if (start) {
+          setStartTime(start);
+          setElapsedSeconds(Math.floor((new Date().getTime() - start.getTime()) / 1000));
+        }
+      }
+    };
+    fetchRentalData();
+  }, [firestore, bike]);
+  
+  useEffect(() => {
+    if (!startTime) return;
+
     const interval = setInterval(() => {
       setElapsedSeconds(prev => prev + 1);
     }, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [startTime]);
 
   const formatTime = (totalSeconds: number) => {
+    if (totalSeconds < 0) totalSeconds = 0;
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
@@ -44,7 +73,7 @@ export function ActiveRentalCard({ onEndRental }: { onEndRental: () => void }) {
       <Card className="max-w-md mx-auto shadow-2xl animate-in slide-in-from-bottom-10 duration-500">
         <CardHeader>
           <CardTitle className="font-headline text-center">Your Ride is in Progress</CardTitle>
-          <CardDescription className="text-center">Bike ERD-001</CardDescription>
+          <CardDescription className="text-center">Bike {bike.id}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex justify-around text-center p-4 bg-muted rounded-lg">

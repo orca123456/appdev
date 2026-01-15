@@ -1,3 +1,4 @@
+'use client';
 import {
   Table,
   TableBody,
@@ -21,29 +22,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { MoreHorizontal, Wrench, LocateFixed } from "lucide-react"
-import { bikes } from "@/lib/data"
+import { MoreHorizontal, Wrench, LocateFixed, ToggleLeft, ToggleRight } from "lucide-react"
+import type { Bike } from "@/lib/data"
 import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
-import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
+import { useCollection, useFirestore } from "@/firebase"
+import { doc, updateDoc } from "firebase/firestore"
+import { Skeleton } from "../ui/skeleton"
 
 export function BikesTable() {
-
-  const getStatusVariant = (status: Bike['status']): 'default' | 'secondary' | 'destructive' | 'outline' => {
-    switch (status) {
-      case 'available':
-        return 'default';
-      case 'rented':
-        return 'secondary';
-      case 'locked':
-        return 'destructive';
-      case 'maintenance':
-        return 'outline';
-      default:
-        return 'secondary';
-    }
-  }
+  const { data: bikes, loading } = useCollection<Bike>('bikes');
+  const firestore = useFirestore();
 
   const getStatusColor = (status: Bike['status']): string => {
     switch (status) {
@@ -60,6 +50,19 @@ export function BikesTable() {
     }
   }
 
+  const handleLockToggle = async (bike: Bike) => {
+    if (!firestore || !bike.id) return;
+    const bikeRef = doc(firestore, 'bikes', bike.id);
+    const newStatus = bike.status === 'locked' ? 'available' : 'locked';
+    await updateDoc(bikeRef, { status: newStatus });
+  }
+
+  const handleMaintenanceToggle = async (bike: Bike) => {
+    if (!firestore || !bike.id) return;
+    const bikeRef = doc(firestore, 'bikes', bike.id);
+    const newStatus = bike.status === 'maintenance' ? 'available' : 'maintenance';
+    await updateDoc(bikeRef, { status: newStatus });
+  }
 
   return (
     <Card>
@@ -83,7 +86,18 @@ export function BikesTable() {
                 </TableRow>
                 </TableHeader>
                 <TableBody>
-                {bikes.map(bike => (
+                {loading && Array.from({length: 5}).map((_, i) => (
+                  <TableRow key={i}>
+                    <TableCell><Skeleton className="h-4 w-20" /></TableCell>
+                    <TableCell><Skeleton className="h-6 w-24 rounded-full" /></TableCell>
+                    <TableCell><Skeleton className="h-4 w-12" /></TableCell>
+                    <TableCell><Skeleton className="h-4 w-24" /></TableCell>
+                    <TableCell><Skeleton className="h-4 w-32" /></TableCell>
+                    <TableCell className="text-center"><Skeleton className="h-6 w-11 rounded-full mx-auto" /></TableCell>
+                    <TableCell><Skeleton className="h-8 w-8 rounded-md" /></TableCell>
+                  </TableRow>
+                ))}
+                {!loading && bikes?.map(bike => (
                     <TableRow key={bike.id}>
                         <TableCell className="font-medium">{bike.id}</TableCell>
                         <TableCell>
@@ -96,7 +110,7 @@ export function BikesTable() {
                         <TableCell>{bike.stationName}</TableCell>
                         <TableCell className="text-center">
                             <div className="flex items-center justify-center space-x-2">
-                                <Switch id={`lock-${bike.id}`} checked={bike.status === 'locked'} aria-label="Manual Lock"/>
+                                <Switch id={`lock-${bike.id}`} checked={bike.status === 'locked'} onCheckedChange={() => handleLockToggle(bike)} aria-label="Manual Lock" disabled={bike.status === 'rented' || bike.status === 'maintenance'} />
                             </div>
                         </TableCell>
                         <TableCell>
@@ -113,9 +127,18 @@ export function BikesTable() {
                                     <LocateFixed className="mr-2 h-4 w-4" />
                                     Locate on Map
                                 </DropdownMenuItem>
-                                <DropdownMenuItem>
-                                    <Wrench className="mr-2 h-4 w-4" />
-                                    Set Maintenance
+                                <DropdownMenuItem onClick={() => handleMaintenanceToggle(bike)}>
+                                    {bike.status === 'maintenance' ? (
+                                      <>
+                                        <ToggleRight className="mr-2 h-4 w-4" />
+                                        <span>Set as Available</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Wrench className="mr-2 h-4 w-4" />
+                                        <span>Set Maintenance</span>
+                                      </>
+                                    )}
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                             </DropdownMenu>
@@ -124,6 +147,9 @@ export function BikesTable() {
                 ))}
                 </TableBody>
             </Table>
+            {!loading && bikes?.length === 0 && (
+              <p className="p-4 text-center text-sm text-muted-foreground">No bikes found in the fleet.</p>
+            )}
         </CardContent>
     </Card>
   )

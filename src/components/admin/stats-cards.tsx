@@ -1,11 +1,22 @@
+'use client';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { PlayCircle, Zap, AlertTriangle } from "lucide-react"
+import { PlayCircle, Zap, AlertTriangle, Bike } from "lucide-react"
+import { useCollection } from "@/firebase";
+import type { Bike as BikeType } from "@/lib/data";
 
 export function StatsCards() {
+    const { data: bikes, loading } = useCollection<BikeType>('bikes');
+
+    const activeRentals = bikes?.filter(b => b.status === 'rented').length ?? 0;
+    const availableBikes = bikes?.filter(b => b.status === 'available').length ?? 0;
+    const maintenanceBikes = bikes?.filter(b => b.status === 'maintenance').length ?? 0;
+    const totalBikes = bikes?.length ?? 0;
+    const utilization = totalBikes > 0 ? Math.round((activeRentals / totalBikes) * 100) : 0;
+
     const stats = [
-        { title: "Active Rentals", value: "1", icon: PlayCircle },
-        { title: "Available Bikes", value: "3", icon: Zap, "subtext": "60% utilization" },
-        { title: "Issues Reported", value: "1", icon: AlertTriangle, "subtext": "1 new issue" },
+        { title: "Active Rentals", value: loading ? '...' : activeRentals, icon: PlayCircle },
+        { title: "Available Bikes", value: loading ? '...' : availableBikes, icon: Zap, subtext: `${utilization}% utilization` },
+        { title: "Issues Reported", value: loading ? '...' : maintenanceBikes, icon: AlertTriangle, subtext: `${maintenanceBikes} bike(s) in maintenance` },
     ]
 
     return (
