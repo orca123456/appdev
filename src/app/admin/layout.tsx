@@ -10,7 +10,6 @@ export default function AdminLayout({
 }) {
   return (
     <SidebarProvider>
-      <div className="min-h-screen">
         <Sidebar className="bg-card border-r">
             <div className="flex h-full flex-col">
                 <div className="p-4 border-b">
@@ -21,13 +20,14 @@ export default function AdminLayout({
                 </div>
             </div>
         </Sidebar>
-        <SidebarInset>
-            <AdminHeader />
-            <main className="p-4 sm:p-6 lg:p-8">
-                {children}
-            </main>
-        </SidebarInset>
-      </div>
+        <div className="min-h-screen">
+            <SidebarInset>
+                <AdminHeader />
+                <main className="p-4 sm:p-6 lg:p-8">
+                    {children}
+                </main>
+            </SidebarInset>
+        </div>
     </SidebarProvider>
   );
 }
