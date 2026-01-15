@@ -16,7 +16,6 @@ import {
   BrainCircuit,
   Settings,
   Receipt,
-  Database,
 } from 'lucide-react';
 
 const menuItems = [
@@ -26,7 +25,6 @@ const menuItems = [
   { href: '/admin/bikes', label: 'Bikes', icon: Bike },
   { href: '/admin/rentals', label: 'Rentals', icon: Receipt },
   { href: '/admin/optimize', label: 'Optimization AI', icon: BrainCircuit },
-  { href: '/admin/database', label: 'Database', icon: Database },
 ];
 
 export function AdminSidebarNav() {
