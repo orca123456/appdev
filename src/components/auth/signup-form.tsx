@@ -19,6 +19,8 @@ import { doc, setDoc } from 'firebase/firestore';
 import { useFirestore } from '@/firebase/provider';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { AlertTriangle } from 'lucide-react';
 
 export function SignupForm() {
     const router = useRouter();
@@ -31,8 +33,18 @@ export function SignupForm() {
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
 
+    const isUsingPlaceholderApiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY === 'your-api-key';
 
     const handleSignUp = async () => {
+        if (isUsingPlaceholderApiKey) {
+            toast({
+                variant: 'destructive',
+                title: 'Firebase Not Configured',
+                description: 'Please replace the placeholder values in your .env file with your actual Firebase project credentials to sign up.',
+            });
+            return;
+        }
+
         setLoading(true);
         try {
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -68,6 +80,15 @@ export function SignupForm() {
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
+        {isUsingPlaceholderApiKey && (
+            <Alert variant="destructive">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertTitle>Action Required</AlertTitle>
+                <AlertDescription>
+                    You are using placeholder API keys. Please update your <code>.env</code> file with a valid Firebase project configuration to enable signup.
+                </AlertDescription>
+            </Alert>
+        )}
         <div className="grid gap-2">
           <Label htmlFor="fullName">Full Name</Label>
           <Input id="fullName" type="text" placeholder="Juan Dela Cruz" value={fullName} onChange={(e) => setFullName(e.target.value)} />

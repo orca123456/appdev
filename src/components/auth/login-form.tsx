@@ -17,6 +17,8 @@ import { useAuth } from '@/firebase';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { AlertTriangle } from 'lucide-react';
 
 export function LoginForm() {
   const router = useRouter();
@@ -27,7 +29,18 @@ export function LoginForm() {
   const [password, setPassword] = useState('password');
   const [loading, setLoading] = useState(false);
 
+  const isUsingPlaceholderApiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY === 'your-api-key';
+
   const handleLogin = async () => {
+    if (isUsingPlaceholderApiKey) {
+        toast({
+            variant: 'destructive',
+            title: 'Firebase Not Configured',
+            description: 'Please replace the placeholder values in your .env file with your actual Firebase project credentials.',
+        });
+        return;
+    }
+
     setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, email, password);
@@ -53,6 +66,15 @@ export function LoginForm() {
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
+        {isUsingPlaceholderApiKey && (
+            <Alert variant="destructive">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertTitle>Action Required</AlertTitle>
+                <AlertDescription>
+                    You are using placeholder API keys. Please update your <code>.env</code> file with a valid Firebase project configuration to enable login.
+                </AlertDescription>
+            </Alert>
+        )}
         <div className="grid gap-2">
           <Label htmlFor="email">Email</Label>
           <Input id="email" type="email" placeholder="m@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
