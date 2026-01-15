@@ -7,6 +7,9 @@ import { useCollection } from "@/firebase";
 import type { Rental, User } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Skeleton } from "../ui/skeleton";
+import { Button } from "../ui/button";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 const getAvatar = (userId: string) => {
     switch(userId) {
@@ -30,11 +33,19 @@ export function RecentRentals() {
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="font-headline">Recent Rentals</CardTitle>
-        <CardDescription>
-          An overview of the latest rental activities.
-        </CardDescription>
+      <CardHeader className="flex flex-row items-center">
+        <div className="grid gap-2">
+            <CardTitle className="font-headline">Recent Rentals</CardTitle>
+            <CardDescription>
+            An overview of the latest rental activities.
+            </CardDescription>
+        </div>
+        <Button asChild size="sm" className="ml-auto gap-1">
+            <Link href="/admin/rentals">
+                View All
+                <ArrowUpRight className="h-4 w-4" />
+            </Link>
+        </Button>
       </CardHeader>
       <CardContent className="grid gap-6">
         {(rentalsLoading || usersLoading) && Array.from({ length: 4 }).map((_, i) => (

@@ -15,6 +15,7 @@ import {
   Bike,
   BrainCircuit,
   Settings,
+  Receipt,
 } from 'lucide-react';
 
 const menuItems = [
@@ -22,6 +23,7 @@ const menuItems = [
   { href: '/admin/map', label: 'Live Map', icon: Map },
   { href: '/admin/renters', label: 'Renters', icon: Users },
   { href: '/admin/bikes', label: 'Bikes', icon: Bike },
+  { href: '/admin/rentals', label: 'Rentals', icon: Receipt },
   { href: '/admin/optimize', label: 'Optimization AI', icon: BrainCircuit },
 ];
 
